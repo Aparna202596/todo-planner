@@ -1,51 +1,68 @@
-# Planner
-
-A responsive to-do and calendar app built with React and Vite.
-
+# To-Do Planner
+ 
+A responsive task planner built with React and Vite, written as a React fundamentals learning project.
+ 
 ## Features
-
-- Add, edit, delete and complete tasks
-- All, Completed and Pending filters, with task counts
-- Empty and duplicate task names are blocked
-- Due date, time, reminder, notes and repeat options for each task
-- Calendar with list, 3-month and 3-day views, filtered by category
-- Custom categories
-- "Mine" page with counts and the next 7 days
-- Sign up, log in (username or email) and log out
-- Light and dark mode
-
+- **Accounts:** sign up, log in with username or email, and log out, with form validation.
+- **Tasks:** add, edit, delete and complete tasks with category, due date, time, reminder, notes and repeat schedule. Empty and duplicate tasks are blocked.
+- **Home:** All, Completed and Pending filters, with task counts.
+- **Calendar:** list, three-month and three-day views, category filters, custom categories and a + button.
+- **My Page:** completed and pending totals, plus tasks for the next seven days grouped by date.
+- **Appearance:** light and dark mode, theme colors and font choices.
+ 
+## Tech stack
+React 18 and Vite 6. State uses `useState` and `useEffect`, with no Redux, router or UI library.
+ 
 ## Getting started
-
-Requires Node.js 18 or newer.
-
+You need Node.js 20 or later.
+ 
 ```bash
+cd todo-planner
 npm install
 npm run dev
 ```
-
-Open the address shown in the terminal (usually http://localhost:5173).
-
+Open the address printed in the terminal.
+ 
 | Command | What it does |
 |---|---|
-| `npm run dev` | Start the development server |
-| `npm run build` | Create a production build in `dist/` |
-| `npm run preview` | Preview the production build |
-
+| `npm run dev` | Starts the development server |
+| `npm test` | Tests repeat dates and duplicate detection |
+| `npm run build` | Creates the production build in `dist/` |
+| `npm run preview` | Serves the production build locally |
+ 
 ## Project structure
-
 ```
-src/
-  main.jsx          Entry point
-  App.jsx           Login state and theme
-  Planner.jsx       Task state and page navigation
-  utils.js          Dates, repeats and constants
-  styles.css        Theme and layout
-  components/       Login, pages, task form, task list and calendar grid
+todo-planner/
+├── index.html
+├── package.json
+├── vite.config.js
+├── src/
+│   ├── main.jsx     # Entry point
+│   ├── App.jsx      # Navigation, session, theme, reminders, saving
+│   ├── Auth.jsx     # Login and signup
+│   ├── Pages.jsx    # Home, Calendar, My Page
+│   ├── Tasks.jsx    # Task form and task list
+│   ├── utils.js     # Dates, repeats, duplicates, storage
+│   └── styles.css
+└── test/
+    └── utils.test.js
 ```
-
+ 
+## How it works
+- Navigation uses the URL hash (`#/home`, `#/calendar`, `#/me`, `#/login`, `#/signup`).
+- Accounts, tasks and appearance settings are saved in `localStorage`.
+- Completing a repeating task creates its next occurrence.
+- A duplicate is a task with the same title, date and time as another.
+ 
 ## Limitations
-
-- Login is a front-end demo. Accounts and tasks are stored in the browser's localStorage and are not secure.
-- Data does not sync between browsers or devices.
-- Reminders are saved and displayed, but no notification is sent.
-- Completing a repeating task completes the whole series.
+- There is no backend. Data stays in one browser and is lost if site data is cleared.
+- Passwords are salted and hashed, but browser-only login is not secure authentication.
+- Use `localhost` or HTTPS, because password hashing is unavailable on plain HTTP.
+- Reminders appear only while you are logged in with the app open.
+- Future repeats do not appear on the calendar until created.
+ 
+## Possible improvements
+- Split larger components into smaller files.
+- Add a backend with a database and real authentication.
+- Add component and browser tests.
+ 
