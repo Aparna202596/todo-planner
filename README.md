@@ -65,4 +65,8 @@ todo-planner/
 - Split larger components into smaller files.
 - Add a backend with a database and real authentication.
 - Add component and browser tests.
+<<<<<<< HEAD
  
+=======
+ 
+>>>>>>> origin/main
